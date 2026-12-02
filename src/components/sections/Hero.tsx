@@ -25,7 +25,7 @@ export default function Hero() {
     <section id="home" className="relative h-screen w-full overflow-hidden">
       {/* Video background */}
       <div
-        className="absolute inset-0"
+        className="hero-backdrop absolute inset-0"
         style={{
           transform: `scale(1.1) translateY(${scrollY * 0.4}px)`,
           transition: 'transform 0.1s linear',
@@ -49,18 +49,18 @@ export default function Hero() {
       </div>
 
       {/* Floating particles */}
-      {[...Array(12)].map((_, i) => (
+      {Array.from({ length: 12 }, (_, i) => (
         <div
           key={i}
           className="particle"
           style={{
-            width: `${2 + Math.random() * 4}px`,
-            height: `${2 + Math.random() * 4}px`,
-            background: `rgba(201, 169, 97, ${0.2 + Math.random() * 0.3})`,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 6}s`,
-            animationDuration: `${4 + Math.random() * 4}s`,
+            width: `${2 + (i % 3)}px`,
+            height: `${2 + (i % 3)}px`,
+            background: `rgba(201, 169, 97, ${0.2 + (i % 4) * 0.08})`,
+            left: `${(i * 37 + 11) % 100}%`,
+            top: `${(i * 61 + 17) % 100}%`,
+            animationDelay: `${(i * 0.7) % 6}s`,
+            animationDuration: `${4 + (i % 4)}s`,
           }}
         />
       ))}

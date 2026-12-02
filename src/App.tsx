@@ -1,5 +1,6 @@
 import Loader from '@/components/Loader';
 import Cursor from '@/components/Cursor';
+import JourneyNavigator from '@/components/JourneyNavigator';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/sections/Hero';
 import About from '@/components/sections/About';
@@ -18,6 +19,7 @@ function App() {
     <>
       <Loader />
       <Cursor />
+      <JourneyNavigator />
       <div className="noise-overlay" />
       <Navbar />
       <main className="relative z-10">
